@@ -320,7 +320,11 @@
     window.scrollTo({ top: 0 });
   }
   buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.page)));
-  show(window.location.hash === '#about' ? 'about' : 'work');
+  const initialPage = window.location.hash === '#about' ? 'about' : 'work';
+  show(initialPage);
+  if (initialPage === 'about') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
 
   document.getElementById('resume').href =
     'data:text/plain;charset=utf-8,' + encodeURIComponent('Mara Lindqvist - Resume (placeholder)\nReplace this link with your PDF.');
