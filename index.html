@@ -76,7 +76,8 @@
     align-items: flex-start;
     gap: 4px;
   }
-  nav button {
+  nav button,
+  nav a {
     font: inherit;
     font-size: 15px;
     background: transparent;
@@ -89,12 +90,16 @@
     transition: color .15s;
   }
   nav button[aria-current="page"],
+  nav a[aria-current="page"],
   nav button:hover,
+  nav a:hover,
   nav button:active,
+  nav a:active,
   nav button:focus-visible {
     color: var(--accent);
     outline: none;
   }
+  nav a:focus-visible { color: var(--accent); outline: none; }
 
   [hidden] { display: none !important; }
 
@@ -169,16 +174,10 @@
   .entries { list-style: none; margin-top: 3mm; display: flex; flex-direction: column; gap: 24px; }
   .entry { display: flex; align-items: center; gap: 1in; }
   .logo {
-    width: 48px;
+    width: 96px;
     height: 48px;
     flex: none;
-    background: var(--ph);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--serif);
-    font-size: 18px;
-    color: var(--muted);
+    object-fit: contain;
   }
   .entry p:last-child { color: var(--muted); }
 
@@ -221,33 +220,38 @@
     <header class="title">
       <h1>Sheryl Lee</h1>
     </header>
-
     <main>
       <!-- WORK -->
       <section class="work" id="work" aria-label="Selected work">
         <figure class="project" tabindex="0" style="width:100%">
-          <div class="ph" role="img" aria-label="Halden Type Foundry (placeholder)" style="aspect-ratio:16/10">1600 × 1000</div>
+         <div class="ph" role="img" aria-label="Summer Sonic cover" style="aspect-ratio:3/4; background: url('portfolio website images/O_ss_cover.jpg') center/cover no-repeat;"></div>
         </figure>
         <figure class="project" tabindex="0" style="width:58%">
-          <div class="ph" role="img" aria-label="Nordlys Records (placeholder)" style="aspect-ratio:4/5">800 × 1000</div>
+          <div class="ph" role="img" aria-label="Installation project" style="aspect-ratio:5/4; background: url('portfolio website images/O_sou_installation.jpg') center/cover no-repeat;"></div>
         </figure>
         <figure class="project" tabindex="0" style="width:82%">
-          <div class="ph" role="img" aria-label="Kaffebar Signage (placeholder)" style="aspect-ratio:3/2">1200 × 800</div>
+          <div class="ph" role="img" aria-label="2DT snow project" style="aspect-ratio:4/3; background: url('portfolio website images/O_2dt_insnow.jpg') center/cover no-repeat;"></div>
         </figure>
         <figure class="project" tabindex="0" style="width:40%">
-          <div class="ph" role="img" aria-label="Field Notes App (placeholder)" style="aspect-ratio:1/1">600 × 600</div>
+          <div class="ph" role="img" aria-label="Motion ad" style="aspect-ratio:1/1; background: url('portfolio website images/O_m_ad.gif') center/cover no-repeat;"></div>
         </figure>
-        <figure class="project" tabindex="0" style="width:100%">
-          <div class="ph" role="img" aria-label="Arkitektur Biennale (placeholder)" style="aspect-ratio:21/9">2100 × 900</div>
+        <figure class="project" tabindex="0" style="width:82%">
+          <div class="ph" role="img" aria-label="Dinomite cover" style="aspect-ratio:4/5; background: url('portfolio website images/O_dinomite_cover.jpg') center/cover no-repeat;"></div>
         </figure>
         <figure class="project" tabindex="0" style="width:66%">
-          <div class="ph" role="img" aria-label="Grå Press Books (placeholder)" style="aspect-ratio:3/4">900 × 1200</div>
+          <div class="ph" role="img" aria-label="Walk project cover" style="aspect-ratio:16/9; background: url('portfolio website images/O_walk_cover.jpg') center/cover no-repeat;"></div>
+        </figure>
+        <figure class="project" tabindex="0" style="width:40%">
+          <div class="ph" role="img" aria-label="Activism poster" style="aspect-ratio:1/2; background: url('portfolio website images/O_CPoster.jpg') center/cover no-repeat;"></div>
+        </figure>
+        <figure class="project" tabindex="0" style="width:58%">
+          <div class="ph" role="img" aria-label="Classical music project" style="aspect-ratio:4/5; background: url('portfolio website images/O_classical_w3dpints.jpg') center/cover no-repeat;"></div>
         </figure>
       </section>
 
       <!-- ABOUT -->
       <section class="about" id="about" aria-label="About" hidden>
-        <div class="ph portrait" role="img" aria-label="Portrait of Mara Lindqvist (placeholder)">Portrait</div>
+        <div class="ph portrait" role="img" aria-label="Portrait of Sheryl Lee" style="background: url('portfolio website images/profilephoto.jpeg') center/cover no-repeat;"></div>
 
         <dl class="contact">
           <div><dd>Providence, Rhode Island</dd><dd>Taipei, Taiwan</dd></div>
@@ -263,12 +267,12 @@
           <h2>Experience</h2>
           <ul class="entries">
             <li class="entry">
-              <div class="logo" aria-hidden="true">S</div>
-              <div><p>Hewlett Packard Enterprise</p><p>Design Intern, May — August 2025</p></div>
+              <img class="logo" src="portfolio website images/Hewlett Packard Enterprise_logo.png" alt="Hewlett Packard Enterprise logo">
+              <div><p>Hewlett Packard Enterprise(HPE)</p><p>Design Intern, May — August 2025</p></div>
             </li>
             <li class="entry">
-              <div class="logo" aria-hidden="true">N</div>
-              <div><p>Brown Daily Herald</p><p>Illustrator, 2024 — 2025</p></div>
+              <img class="logo" src="portfolio website images/Postlogo.png" alt="Post logo">
+              <div><p>Brown Daily Herald/Post- Magazine</p><p>Illustrator, 2024 — 2025</p></div>
             </li>
           </ul>
         </div>
@@ -277,12 +281,12 @@
           <h2>Education</h2>
           <ul class="entries">
             <li class="entry">
-              <div class="logo" aria-hidden="true">K</div>
-              <div><p>Rhode Island School of Design</p><p>BFA Graphic Design, 2024 - Present</p></div>
+              <img class="logo" src="portfolio website images/RISD logo.png" alt="Rhode Island School of Design logo">
+              <div><p>Rhode Island School of Design(RISD)</p><p>BFA Graphic Design, 2024 - Present</p></div>
             </li>
             <li class="entry">
-              <div class="logo" aria-hidden="true">B</div>
-              <div><p>Maryland Institute College of Art</p><p>BFA, 2023 — 2024</p></div>
+              <img class="logo" src="portfolio website images/MICA logo.png" alt="Maryland Institute College of Art logo">
+              <div><p>Maryland Institute College of Art(MICA)</p><p>BFA, 2023 — 2024</p></div>
             </li>
           </ul>
         </div>
@@ -290,16 +294,19 @@
     </main>
 
     <nav aria-label="Categories">
+      <button type="button" data-page="work" aria-current="page">Design</button>
       <button type="button" data-page="about">About</button>
-      <button type="button" data-page="work" aria-current="page">Work</button>
-       <button type="button" data-page="TBD">Other</button>
+      <a href="other.html">Other</a>
     </nav>
   </div>
 
   <div class="guide" id="guide" hidden aria-hidden="true"></div>
 
 <script>
-  const pages = { work: document.getElementById('work'), about: document.getElementById('about') };
+  const pages = {
+    work: document.getElementById('work'),
+    about: document.getElementById('about')
+  };
   const buttons = document.querySelectorAll('nav button');
 
   function show(name) {
@@ -312,7 +319,7 @@
     window.scrollTo({ top: 0 });
   }
   buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.page)));
-  show('work');
+  show(window.location.hash === '#about' ? 'about' : 'work');
 
   document.getElementById('resume').href =
     'data:text/plain;charset=utf-8,' + encodeURIComponent('Mara Lindqvist - Resume (placeholder)\nReplace this link with your PDF.');
